@@ -2,6 +2,8 @@
 // rendered page without an error (FR1).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { spawn, type ChildProcess } from "node:child_process";
+import { DatabaseSync } from "node:sqlite";
+import path from "node:path";
 
 const ROOT = process.cwd();
 const PORT = 3111;
@@ -91,5 +93,41 @@ describe("application skeleton", () => {
     expect(res.headers.get("content-type") ?? "").toContain("text/html");
     const html = await res.text();
     expect(html).toContain("Frizieris");
+  });
+
+  it("has applied the pending migrations before serving the first response", () => {
+    // The dev server runs from ROOT with no FRIZIERIS_DB_PATH, so it opens
+    // the default data/frizieris.db. A second read-only connection can look
+    // at the state the server created while starting.
+    const db = new DatabaseSync(path.join(ROOT, "data", "frizieris.db"), {
+      readOnly: true,
+    });
+    try {
+      const tables = (
+        db
+          .prepare(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
+          )
+          .all() as { name: string }[]
+      ).map((r) => r.name);
+      expect(tables).toEqual(
+        expect.arrayContaining([
+          "User",
+          "Service",
+          "Specialist",
+          "ServiceSpecialist",
+          "WorkingHours",
+          "Holiday",
+          "UnavailableTime",
+          "Booking",
+        ]),
+      );
+      const { n } = db
+        .prepare("SELECT COUNT(*) AS n FROM schema_migrations")
+        .get() as { n: number };
+      expect(n).toBeGreaterThanOrEqual(3);
+    } finally {
+      db.close();
+    }
   });
 });

@@ -1,6 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
+import { applyPendingMigrations } from "./migrate";
 
 function defaultDbPath(): string {
   return (
@@ -19,8 +20,22 @@ export function getDb(): DatabaseSync {
   if (db) return db;
   const file = defaultDbPath();
   mkdirSync(path.dirname(file), { recursive: true });
-  db = new DatabaseSync(file);
-  return db;
+  const connection = new DatabaseSync(file);
+  try {
+    // WAL mode lets readers work while a write is in progress (DEMO-10); it
+    // persists with the database file. foreign_keys is per-connection, so it
+    // is set here, on the single place the database is opened.
+    connection.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
+    // Pending migrations run on first open, before any query is served.
+    applyPendingMigrations(connection);
+  } catch (error) {
+    // A connection that could not be brought up must not leak: close it and
+    // rethrow so the next getDb() starts clean.
+    connection.close();
+    throw error;
+  }
+  db = connection;
+  return connection;
 }
 
 /**
