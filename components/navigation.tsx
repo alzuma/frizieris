@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { signOut } from "@/lib/auth";
+import type { SessionUser } from "@/lib/session";
 
 type NavItem = {
   label: string;
@@ -41,9 +43,18 @@ function NavLink({ item, pathname, onNavigate }: { item: NavItem; pathname: stri
 
 /**
  * The app shell: the sidebar with the main navigation for the customer and
- * admin areas, the mobile topbar, and the content column every page renders into.
+ * admin areas, the mobile topbar, and the content column every page renders
+ * into. The footer carries the session (DEMO-3): the person's name, role
+ * and sign-out when signed in, the sign-in screens otherwise; the admin
+ * section is offered only to a signed-in administrator.
  */
-export function Navigation({ children }: { children: ReactNode }) {
+export function Navigation({
+  user,
+  children,
+}: {
+  user?: SessionUser | null;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -75,14 +86,40 @@ export function Navigation({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <nav className="nav-section" aria-label="Admin area">
-            <div className="nav-title">Admin</div>
-            {ADMIN_ITEMS.map((item) => (
-              <NavLink key={item.href} item={item} pathname={pathname} onNavigate={closeMenu} />
-            ))}
-          </nav>
+          {/* The admin area is offered only to a signed-in administrator
+              (DEMO-3): a customer never sees it, so the no-access screen
+              only meets the address typed by hand. */}
+          {user?.role === "administrator" ? (
+            <nav className="nav-section" aria-label="Admin area">
+              <div className="nav-title">Admin</div>
+              {ADMIN_ITEMS.map((item) => (
+                <NavLink key={item.href} item={item} pathname={pathname} onNavigate={closeMenu} />
+              ))}
+            </nav>
+          ) : null}
 
           <div className="sidebar-foot">
+            {user ? (
+              <div className="session-line">
+                <span className="session-who">
+                  {user.fullName} · {user.role}
+                </span>
+                <form action={signOut}>
+                  <button type="submit" className="btn-ghost">
+                    Sign out
+                  </button>
+                </form>
+              </div>
+            ) : (
+              <div className="auth-links">
+                <Link className="btn-ghost" href="/login" onClick={closeMenu}>
+                  Sign in
+                </Link>
+                <Link className="btn-ghost" href="/register" onClick={closeMenu}>
+                  Create an account
+                </Link>
+              </div>
+            )}
             <div className="db-status">
               <span className="pulse" aria-hidden="true" />
               <span>Database connected</span>
