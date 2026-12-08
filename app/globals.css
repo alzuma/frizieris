@@ -678,3 +678,94 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Specialists screen (DEMO-6): the specialist-specific cells and dialog
+   lists; the table, badges, kebab menus, modal and toast reuse the
+   Services screen's admin tokens above. */
+.sp-namecell {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sp-avatar {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sp-name {
+  display: block;
+  font-weight: 600;
+}
+
+.sp-bio {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.sp-account {
+  color: var(--ink-soft);
+}
+
+.sp-tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 2px 3px 2px 0;
+  white-space: nowrap;
+}
+
+.sp-none {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.sp-checks {
+  border: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-checks legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.sp-checks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.sp-hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.sp-active {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}

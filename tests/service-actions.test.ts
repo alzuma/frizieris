@@ -210,7 +210,7 @@ describe("deleteService", () => {
 
     const state = await deleteService(NONE, form({ serviceId: HAIRCUT }));
     expect(state.ok).toBe(false);
-    expect(state.error).toMatch(/still in use/i);
+    expect(state.error).toMatch(/still used by bookings or specialist associations/i);
     expect(state.error).toMatch(/Deactivate/);
     expect(db.prepare("SELECT 1 FROM Service WHERE id = ?").get(HAIRCUT)).toBeTruthy();
     expect(serviceCount()).toBe(6);

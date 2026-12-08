@@ -286,7 +286,7 @@ describe("T14 the two-step delete", () => {
     fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
     await screen.findByText("Delete \u201CHaircut\u201D?");
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete" }));
-    expect(await screen.findByText(/still in use/)).toBeTruthy();
+    expect(await screen.findByText(/still used by bookings or specialist associations/)).toBeTruthy();
     expect(screen.getByText(/Deactivate it to hide it from customers/)).toBeTruthy();
     expect(getDb().prepare("SELECT 1 FROM Service WHERE id = ?").get(HAIRCUT)).toBeTruthy();
     expect(serviceCount()).toBe(5);

@@ -1,22 +1,32 @@
 "use client";
 
-// The administrator's Services screen (DEMO-5): the whole catalog in one
-// table, active and inactive, with the three-dot row menus (Edit,
-// Deactivate/Activate, Delete), the in-row two-step delete confirmation, and
-// the create/edit modal. Every write goes through the service actions, which
-// re-check the role server-side and revalidate the catalog screens, so a
-// saved change shows up in this table and for customers at once.
+// The administrator's Services screen (DEMO-5, with specialists since
+// DEMO-6): the whole catalog in one table - name, description, duration,
+// price, the specialists who offer each service, status - with the three-dot
+// row menus (Edit, Deactivate/Activate, Manage specialists, Delete), the
+// in-row two-step delete confirmation, and the create/edit modal. Every
+// write goes through the service actions, which re-check the role
+// server-side and revalidate the catalog screens, so a saved change shows up
+// in this table and for customers at once.
 import { useEffect, useRef, useState } from "react";
 import { useActionState } from "react";
 import { deleteService, toggleService, type ServiceState } from "@/lib/services";
 import { ServiceFormModal, type ServiceItem } from "./admin-service-form";
+import { ServiceSpecialistsModal } from "./admin-service-specialists";
 
 type FormMode = { kind: "create" } | { kind: "edit"; service: ServiceItem };
 
-export function AdminServices({ services }: { services: ServiceItem[] }) {
+export function AdminServices({
+  services,
+  specialists,
+}: {
+  services: ServiceItem[];
+  specialists: { id: string; name: string; active: boolean }[];
+}) {
   const [menuId, setMenuId] = useState<string | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [form, setForm] = useState<FormMode | null>(null);
+  const [manageFor, setManageFor] = useState<ServiceItem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -97,6 +107,7 @@ export function AdminServices({ services }: { services: ServiceItem[] }) {
                 <th>Duration</th>
                 <th>Price</th>
                 <th>Status</th>
+                <th>Specialists</th>
                 <th className="svc-actions-head">Actions</th>
               </tr>
             </thead>
@@ -104,7 +115,7 @@ export function AdminServices({ services }: { services: ServiceItem[] }) {
               {services.map((service) =>
                 confirmId === service.id ? (
                   <tr key={service.id} className="svc-confirm-row">
-                    <td colSpan={6}>
+                    <td colSpan={7}>
                       <div className="svc-confirm-box">
                         <span>Delete &ldquo;{service.name}&rdquo;?</span>
                         <form action={deleteAction}>
@@ -150,6 +161,17 @@ export function AdminServices({ services }: { services: ServiceItem[] }) {
                         {service.active ? "Active" : "Inactive"}
                       </span>
                     </td>
+                    <td>
+                      {service.specialists.length > 0 ? (
+                        service.specialists.map((specialist) => (
+                          <span key={specialist.id} className="sp-tag">
+                            {specialist.name}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="sp-none">None</span>
+                      )}
+                    </td>
                     <td className="svc-actions">
                       <span className="svc-kebab">
                         <button
@@ -193,6 +215,17 @@ export function AdminServices({ services }: { services: ServiceItem[] }) {
                             <button
                               type="button"
                               role="menuitem"
+                              className="svc-kebab-item"
+                              onClick={() => {
+                                setMenuId(null);
+                                setManageFor(service);
+                              }}
+                            >
+                              Manage specialists
+                            </button>
+                            <button
+                              type="button"
+                              role="menuitem"
                               className="svc-kebab-item svc-kebab-item-danger"
                               onClick={() => {
                                 setMenuId(null);
@@ -218,6 +251,15 @@ export function AdminServices({ services }: { services: ServiceItem[] }) {
           key={form.kind === "edit" ? form.service.id : "new"}
           service={form.kind === "edit" ? form.service : null}
           onClose={() => setForm(null)}
+          onSaved={showToast}
+        />
+      ) : null}
+
+      {manageFor ? (
+        <ServiceSpecialistsModal
+          service={manageFor}
+          specialists={specialists}
+          onClose={() => setManageFor(null)}
           onSaved={showToast}
         />
       ) : null}

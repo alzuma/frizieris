@@ -8,7 +8,7 @@
 // is refused with the in-use answer; the enforced foreign key on those
 // columns is the backstop for a reference that appears after the check.
 import { randomUUID } from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidateCatalog } from "./catalog-revalidation";
 import { getDb } from "./db";
 import { getSessionUser, type SessionUser } from "./session";
 
@@ -17,22 +17,20 @@ export type ServiceState = { ok: boolean; error: string | null };
 const ERRORS = {
   notAdmin: "Only an administrator can manage services.",
   notFound: "This service no longer exists.",
+  // The refusal names both keepers (DEMO-6): a booking references the
+  // service, and so does a specialist association. Deactivating hides the
+  // service from customers without touching either; removing the
+  // associations is the only way to free a service for a delete.
   inUse:
-    "This service is still in use, so it cannot be deleted. Deactivate it to hide it from customers.",
+    "This service is still used by bookings or specialist associations. Deactivate it to hide it from customers, or remove its specialist associations first.",
   name: "Name is required.",
   price: "Enter a price greater than 0.",
   duration: "Enter a duration greater than 0.",
 } as const;
 
-// Every screen that reads the catalog, so a saved change shows up at once
-// (NFR1): the customer's service menu, the booking wizard, the booking
-// history that joins a service by name, and this screen itself.
-function revalidateCatalog(): void {
-  revalidatePath("/admin/services");
-  revalidatePath("/services");
-  revalidatePath("/book");
-  revalidatePath("/bookings");
-}
+// The revalidated screen set lives in lib/catalog-revalidation.ts (DEMO-6),
+// shared with the specialist actions so both screens and the customer
+// screens update on every saved change (NFR1).
 
 // The write lock (FR8): the session user, and only while that user carries
 // the administrator role. Returns null for a signed-out or customer caller.
@@ -150,8 +148,8 @@ export async function toggleService(_prev: ServiceState, formData: FormData): Pr
 
 /**
  * Delete a service nothing references. A service that bookings or specialist
- * assignments still point at is kept, with the answer naming Deactivate as
- * the supported way to hide it; removing those associations is DEMO-6.
+ * associations still point at is kept, with the answer naming both keepers
+ * and Deactivate as the supported way to hide it (DEMO-6).
  */
 export async function deleteService(_prev: ServiceState, formData: FormData): Promise<ServiceState> {
   if (!(await requireAdministrator())) return { ok: false, error: ERRORS.notAdmin };

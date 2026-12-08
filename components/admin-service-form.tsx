@@ -19,6 +19,7 @@ export type ServiceItem = {
   durationMinutes: number;
   priceCents: number;
   active: boolean;
+  specialists: { id: string; name: string; active: boolean }[];
 };
 
 const FIELD_ERRORS = {
