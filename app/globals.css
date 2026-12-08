@@ -216,6 +216,7 @@ body {
   padding: 32px clamp(20px, 5vw, 56px);
   max-width: 900px;
   width: 100%;
+  margin: 0 auto;
 }
 
 /* ---------- Home page content ---------- */
@@ -296,6 +297,340 @@ body {
   margin: 0 auto;
 }
 
+/* ---------- Admin: the services screen (DEMO-5) ---------- */
+/* The catalog table, the three-dot row menus, the in-row delete
+   confirmation, the create/edit modal and the toast. The buttons and the
+   fields reuse auth.css; the destructive colour is the err token. */
+.svc-frame {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+}
+
+.svc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.svc-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.svc-note {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin-bottom: 18px;
+}
+
+.svc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.svc-table th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.svc-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.svc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.svc-name {
+  font-weight: 600;
+}
+
+.svc-desc {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  max-width: 270px;
+}
+
+.svc-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.svc-badge-active {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.svc-badge-inactive {
+  background: var(--cream);
+  color: var(--ink-soft);
+}
+
+.svc-actions,
+.svc-actions-head {
+  text-align: right;
+  width: 52px;
+}
+
+.svc-kebab {
+  position: relative;
+  display: inline-block;
+}
+
+.svc-kebab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.svc-kebab-btn:hover {
+  background: var(--cream);
+  border-color: var(--line);
+}
+
+.svc-kebab-menu {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 5px);
+  z-index: 40;
+  min-width: 152px;
+  padding: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 28px rgba(38, 34, 31, 0.16);
+}
+
+.svc-kebab-item {
+  display: block;
+  width: 100%;
+  padding: 8px 11px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.svc-kebab-item:hover {
+  background: var(--cream);
+}
+
+.svc-kebab-item-danger {
+  color: var(--err);
+}
+
+.svc-kebab-item-danger:hover {
+  background: var(--err-soft);
+}
+
+.svc-confirm-row td {
+  background: var(--err-soft);
+}
+
+.svc-confirm-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.svc-confirm-error {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--err);
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 8px 14px;
+  background: var(--err);
+  color: var(--paper);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--err) 88%, black);
+}
+
+.btn-danger:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* The modal: a dimmed overlay over the app, a centred white card. */
+.svc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(38, 34, 31, 0.45);
+}
+
+.svc-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 48px rgba(38, 34, 31, 0.28);
+}
+
+.svc-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 0;
+}
+
+.svc-modal-head h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+}
+
+.svc-modal-x {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.svc-modal-x:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.svc-modal-body {
+  padding: 18px 22px 0;
+}
+
+.svc-modal-body .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.svc-modal-body .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-error {
+  font-size: 12.5px;
+  color: var(--err);
+  margin-top: 5px;
+}
+
+.svc-form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.svc-active-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.svc-active-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.svc-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px 22px 22px;
+}
+
+/* The short confirmation, bottom-centred. */
+.svc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 10px 20px;
+  background: var(--ok);
+  color: var(--paper);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(38, 34, 31, 0.25);
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 860px) {
   .sidebar {
@@ -329,5 +664,17 @@ body {
 
   .content {
     padding-top: 24px;
+  }
+
+  .svc-frame {
+    padding: 18px;
+  }
+
+  .svc-desc {
+    max-width: 160px;
+  }
+
+  .svc-form-pair {
+    grid-template-columns: 1fr;
   }
 }
