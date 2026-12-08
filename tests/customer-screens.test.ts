@@ -285,14 +285,24 @@ describe("T15 my bookings", () => {
 });
 
 describe("T17 the mobile reflow", () => {
-  it("reflows the services grid, the wizard and the bookings list to a single column at the shell breakpoint", () => {
+  it("reflows the content grids to a single column and keeps the structural grids at the shell breakpoint", () => {
     const css = readFileSync(path.join(__dirname, "..", "app", "booking.css"), "utf8");
     const media = css.match(/@media[^{]*860px[^{]*\{[\s\S]*?\n\}/);
     expect(media).toBeTruthy();
     const block = media![0];
-    expect(block).toContain(".time-grid");
-    expect(block).toContain(".service-grid");
-    expect(block).toContain(".booking-card");
+
+    // The content grids and the booking cards collapse to a single column.
+    for (const sel of [".time-grid", ".service-grid", ".booking-card"]) {
+      expect(block).toContain(sel);
+    }
     expect(block).toContain("grid-template-columns: 1fr");
+
+    // The structural grids - the seven-day calendar and the slot picker - keep
+    // their columns: the mobile block leaves them untouched and their base
+    // rules stay multi-column.
+    expect(block).not.toContain(".slot-grid");
+    expect(block).not.toContain(".cal-grid");
+    expect(css).toMatch(/\.slot-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*1fr\)/);
+    expect(css).toMatch(/\.cal-grid\s*\{[^}]*grid-template-columns:\s*repeat\(7,\s*1fr\)/);
   });
 });
