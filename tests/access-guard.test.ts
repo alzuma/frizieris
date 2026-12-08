@@ -100,16 +100,17 @@ afterEach(() => {
 
 describe("the access decision", () => {
   it("sends a signed-out person from every protected page to the sign-in page with the requested path, and leaves the public pages open", () => {
-    for (const pathName of ["/book", "/bookings", "/admin", "/admin/bookings"]) {
+    for (const pathName of ["/services", "/book", "/bookings", "/admin", "/admin/bookings"]) {
       expect(redirectTarget(proxy(requestFor(pathName)))).toBe(
         `/login?next=${encodeURIComponent(pathName)}`,
       );
     }
 
     // The matcher is the whole protected list: the framework never calls
-    // the proxy for anything else, so the home, the services and the
-    // sign-in screens stay open, and a refusal can never be refused.
+    // the proxy for anything else, so the home and the sign-in screens stay
+    // open, and a refusal can never be refused.
     expect(PROTECTED_MATCHER).toEqual([
+      "/services",
       "/book",
       "/bookings",
       "/admin",
@@ -154,7 +155,7 @@ describe("the access decision", () => {
     ).rejects.toThrow();
     const anna = await signedInIdOf("anna@example.com", "anna1234");
 
-    for (const pathName of ["/book", "/bookings"]) {
+    for (const pathName of ["/services", "/book", "/bookings"]) {
       passesThrough(proxy(requestFor(pathName, anna)));
     }
   });

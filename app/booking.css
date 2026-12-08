@@ -1,0 +1,717 @@
+/* The customer screens (DEMO-4): the home entry tiles, the service menu, the
+   booking wizard (service, specialist, the month calendar, the time grid, the
+   confirmation and the success view) and the bookings list. Built from the
+   palette tokens in globals.css; the buttons and alerts reuse auth.css. */
+
+/* ---------- Home: the three entry tiles, now links ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tile:hover {
+  border-color: var(--accent);
+}
+
+.tile-icon {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.tile h2 {
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.tile p {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Shared page scaffolding ---------- */
+.page-head {
+  margin-bottom: 22px;
+}
+
+.page-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  margin-bottom: 4px;
+}
+
+.page-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Compact primary/ghost buttons for inline use (auth.css makes the primary
+   full-width by default). */
+.btn-small {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- Services menu ---------- */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.service-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.service-name {
+  font-size: 16px;
+}
+
+.service-price {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.service-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.service-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service-duration {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- The booking wizard ---------- */
+.book {
+  max-width: 720px;
+}
+
+.book-head {
+  margin-bottom: 20px;
+}
+
+.book-head h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.book-sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.steps {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.step {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.step.current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.step-num {
+  font-size: 12px;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.choice-title {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.choice-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.choice-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.choice-duration {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.choice-price {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.choice-initials {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.back-link {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* The time step: calendar on the left, times and confirmation on the right. */
+.time-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.empty {
+  font-size: 14px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+
+.slots-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.slot {
+  padding: 8px 4px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.slot:hover {
+  border-color: var(--accent);
+}
+
+.slot.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.confirm-box {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 4px;
+}
+
+.confirm-line {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+/* ---------- The month calendar ---------- */
+.cal {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.cal-nav {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.cal-nav:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.cal-week span {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.cal-day {
+  line-height: 1;
+}
+
+.cal-mark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+button.cal-cell {
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.cal-cell:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.cal-off {
+  color: var(--line);
+}
+
+.cal-off .cal-mark {
+  background: var(--line);
+}
+
+.cal-holiday {
+  color: var(--ink-soft);
+  background: var(--err-soft);
+}
+
+.cal-holiday .cal-mark {
+  background: var(--err);
+}
+
+.cal-out {
+  visibility: hidden;
+}
+
+.cal-selected {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--paper) !important;
+}
+
+.cal-selected .cal-mark {
+  background: var(--paper);
+}
+
+.cal-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.cal-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-open {
+  background: var(--ok);
+}
+
+.legend-off {
+  background: var(--line);
+}
+
+.legend-holiday {
+  background: var(--err);
+}
+
+/* ---------- The success view ---------- */
+.success {
+  max-width: 460px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 32px;
+}
+
+.success-mark {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--ok-soft);
+  color: var(--ok);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.success h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.success-lead {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.success-when {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+
+.success-price {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- The bookings list ---------- */
+.bookings-empty {
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px 24px;
+}
+
+.bookings-empty p {
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.bookings-empty .btn-primary {
+  width: auto;
+  padding: 10px 20px;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.booking-card.upcoming {
+  border-left: 3px solid var(--ok);
+}
+
+.booking-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.booking-service {
+  font-size: 16px;
+}
+
+.booking-when {
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.booking-with {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.booking-side {
+  flex-shrink: 0;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.tag-ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.tag-cancelled {
+  color: var(--err);
+  background: var(--err-soft);
+}
+
+.tag-past {
+  color: var(--ink-soft);
+  background: var(--accent-soft);
+}
+
+.btn-cancel {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-family: inherit;
+  background: var(--paper);
+  color: var(--err);
+  border: 1px solid var(--err-line);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-cancel:hover {
+  background: var(--err-soft);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btn-cancel .btn-loading {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-cancel.loading .btn-label {
+  display: none;
+}
+
+.btn-cancel.loading .btn-loading {
+  display: flex;
+}
+
+.btn-cancel .spinner {
+  border-color: rgba(140, 53, 43, 0.3);
+  border-top-color: var(--err);
+}
+
+.cancel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.cancel-error {
+  font-size: 12.5px;
+  color: var(--err);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .time-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .booking-side {
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .booking-side .btn-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+}

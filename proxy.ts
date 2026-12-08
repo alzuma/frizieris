@@ -9,9 +9,10 @@ import { SESSION_COOKIE, sessionUserFromId } from "./lib/session";
 
 // The whole protected list, repeated as the matcher below because Next
 // parses it statically: the framework never calls the proxy for anything
-// else, so the home, the services, the sign-in and sign-up screens and the
-// no-access page stay open, and a refusal can never be refused.
+// else, so the home, the sign-in and sign-up screens and the no-access page
+// stay open, and a refusal can never be refused.
 export const PROTECTED_MATCHER = [
+  "/services",
   "/book",
   "/bookings",
   "/admin",
@@ -19,7 +20,7 @@ export const PROTECTED_MATCHER = [
 ];
 
 export const config = {
-  matcher: ["/book", "/bookings", "/admin", "/admin/:path*"],
+  matcher: ["/services", "/book", "/bookings", "/admin", "/admin/:path*"],
 };
 
 export function proxy(request: NextRequest): NextResponse {

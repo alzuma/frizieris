@@ -1,38 +1,41 @@
-const CARDS = [
-  {
-    title: "Services",
-    text: "Browse the services the shop offers and pick the one you want.",
-  },
-  {
-    title: "Book an appointment",
-    text: "Choose a specialist, a day and a time that suits you.",
-  },
-  {
-    title: "My bookings",
-    text: "See your upcoming appointments and cancel when you need to.",
-  },
-];
+import Link from "next/link";
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <>
-      <div className="hero">
+    <div className="home">
+      <section className="hero">
+        <p className="kicker">The neighborhood barbershop</p>
         <h1>Welcome to Frizieris</h1>
-        <p>
-          Book a haircut or a treatment in a few taps. This is the base layout
-          of the booking system: it adapts to desktop and mobile, and the
-          navigation on the left leads to the customer and admin areas.
+        <p className="tagline">
+          A barber shop for the neighborhood, and for the demo.
         </p>
-      </div>
-      <div className="cards">
-        {CARDS.map((card) => (
-          <div className="card" key={card.title}>
-            <h2>{card.title}</h2>
-            <p>{card.text}</p>
-            <span className="tag">Coming soon</span>
-          </div>
-        ))}
-      </div>
-    </>
+      </section>
+
+      <section className="tiles">
+        <Link className="tile" href="/services">
+          <span className="tile-icon" aria-hidden="true">
+            &#10022;
+          </span>
+          <h2>Services</h2>
+          <p>The full menu, from a classic cut to colour, with each one&rsquo;s time and price.</p>
+        </Link>
+
+        <Link className="tile" href="/book">
+          <span className="tile-icon" aria-hidden="true">
+            &#9201;
+          </span>
+          <h2>Book an appointment</h2>
+          <p>Pick a service and a specialist, then take the first free time of the month.</p>
+        </Link>
+
+        <Link className="tile" href="/bookings">
+          <span className="tile-icon" aria-hidden="true">
+            &#9745;
+          </span>
+          <h2>My bookings</h2>
+          <p>Everything you have booked, with the times and the person who takes you.</p>
+        </Link>
+      </section>
+    </div>
   );
 }

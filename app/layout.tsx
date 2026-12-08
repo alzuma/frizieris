@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/session";
 import { Navigation } from "@/components/navigation";
 import "./globals.css";
 import "./auth.css";
+import "./booking.css";
 
 export const metadata: Metadata = {
   title: "Frizieris",

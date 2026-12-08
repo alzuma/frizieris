@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Sign in",
 };
 
+// Reads ?next=, so it renders at request time rather than an instant shell.
+export const instant = false;
+
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const params = await searchParams;
   // The address the person asked for before being sent here; the sign-in
