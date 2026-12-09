@@ -769,3 +769,74 @@ body {
   gap: 8px;
   margin-top: 14px;
 }
+
+/* ---------- Working hours screen (DEMO-7) ---------- */
+/* The specialist selector reuses the sidebar nav-link look on the delivered
+   tokens; the week table reuses the admin table, and only the in-cell time
+   inputs and the section spacing get rules of their own. */
+.wh-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 14px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--cream);
+}
+
+.wh-who .nav-link {
+  width: auto;
+  padding: 7px 12px;
+}
+
+.wh-section {
+  margin-top: 26px;
+}
+
+.wh-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wh-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+}
+
+.wh-table input[type="time"] {
+  width: 106px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.wh-table input[type="time"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.wh-works-col {
+  width: 64px;
+  text-align: center;
+}
+
+.wh-week-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.wh-modal-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}

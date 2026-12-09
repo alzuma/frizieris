@@ -141,9 +141,9 @@ describe("createSpecialist", () => {
       .all(row.id) as { service_id: string }[];
     expect(associations.map((a) => a.service_id)).toEqual([HAIRCUT, KIDS]);
 
-    // The revalidation list covers both admin screens and the customer screens.
+    // The revalidation list covers all three admin screens and the customer screens.
     const paths = vi.mocked(revalidatePath).mock.calls.map(([p]) => p);
-    expect(paths.sort()).toEqual(["/admin/services", "/admin/specialists", "/book", "/bookings", "/services"]);
+    expect(paths.sort()).toEqual(["/admin/services", "/admin/specialists", "/admin/working-hours", "/book", "/bookings", "/services"]);
   });
 
   it("stores it active when the checkbox is on", async () => {
