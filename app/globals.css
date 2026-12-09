@@ -840,3 +840,491 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
+
+/* ---------- Bookings screen (DEMO-8): month calendar, day timescale, modal ---------- */
+
+.bk-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.bk-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bk-month-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.bk-back {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.bk-back:hover {
+  color: var(--accent);
+}
+
+/* The month grid: Monday-first, seven columns. */
+.bk-cal {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.bk-cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.bk-cal-week span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.bk-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.bk-blank {
+  min-height: 74px;
+  background: var(--cream);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.bk-cell {
+  position: relative;
+  display: block;
+  min-height: 74px;
+  padding: 7px 8px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.bk-cal-grid > :nth-child(7n) {
+  border-right: none;
+}
+
+.bk-cal-grid > :nth-last-child(-n + 7) {
+  border-bottom: none;
+}
+
+.bk-cell:hover {
+  background: var(--accent-soft);
+}
+
+.bk-cell.today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.bk-dnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bk-cell.today .bk-dnum {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.bk-marks {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.bk-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 99px;
+  padding: 1px 7px;
+}
+
+/* The day timescale: a 56px gutter plus one column per booked specialist,
+   one pixel per minute from 09:00 to 18:00. */
+.bk-day {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.bk-day-head {
+  display: grid;
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+.bk-gutter-spacer {
+  border-right: 1px solid var(--line);
+}
+
+.bk-col-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-right: 1px solid var(--line);
+}
+
+.bk-col-name:last-child {
+  border-right: none;
+}
+
+.bk-sp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--accent);
+  flex: none;
+}
+
+.bk-day-body {
+  display: grid;
+}
+
+.bk-gutter {
+  position: relative;
+  border-right: 1px solid var(--line);
+}
+
+.bk-gutter span {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.bk-col {
+  position: relative;
+  border-right: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0,
+    var(--line) 1px,
+    transparent 1px,
+    transparent 60px
+  );
+}
+
+.bk-col:last-child {
+  border-right: none;
+}
+
+.bk-card {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  z-index: 1;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 6px 9px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+}
+
+.bk-card:hover {
+  z-index: 2;
+}
+
+/* The customer flow's empty state; the booking CTA is not full-width here. */
+.bk-empty .btn-primary {
+  width: auto;
+  margin: 10px auto 0;
+}
+
+.bk-card-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.bk-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-radius: 99px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+.bk-card-cust {
+  font-weight: 600;
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+
+.bk-card-svc {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
+.bk-card-notes {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  margin-top: 2px;
+}
+
+.bk-card-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.bk-act {
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.bk-act:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.bk-confirm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.bk-confirm-q {
+  font-weight: 600;
+}
+
+/* The modal's customer combobox. */
+.bk-combo {
+  position: relative;
+}
+
+.bk-combo-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(38, 34, 31, 0.14);
+  overflow: hidden;
+}
+
+.bk-ci {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.bk-ci:hover {
+  background: var(--cream);
+}
+
+.bk-ci small {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.bk-ci-new {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+}
+
+.bk-ci-hint {
+  color: var(--ink-soft);
+  cursor: default;
+  display: block;
+}
+
+.bk-ci-hint:hover {
+  background: none;
+}
+
+/* The quick customer creation inside the modal. */
+.bk-nc {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--cream);
+}
+
+.bk-nc-hint {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.bk-nc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bk-nc-cell input {
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.bk-nc-cell input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.bk-nc-email {
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.bk-nc-email:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.bk-nc .bk-back {
+  margin: 10px 0 0;
+}
+
+/* The modal's two-column select rows and footer. */
+.bk-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.svc-modal-body .field select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.svc-modal-body .field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.bk-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.bk-done {
+  display: flex;
+  flex-direction: column;
+}
+
+.bk-done-text {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.bk-pass {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 8px;
+  letter-spacing: 0.04em;
+}

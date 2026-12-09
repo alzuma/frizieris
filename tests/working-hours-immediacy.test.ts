@@ -50,8 +50,9 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 
 // The shared screen set the revalidation runs with, the working-hours path
 // among them - the same set the catalog revalidation pins for every
-// configuration write.
+// configuration write. DEMO-8 adds the admin bookings screen to it.
 const REVALIDATED = [
+  "/admin/bookings",
   "/admin/services",
   "/admin/specialists",
   "/admin/working-hours",

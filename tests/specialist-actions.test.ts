@@ -143,7 +143,7 @@ describe("createSpecialist", () => {
 
     // The revalidation list covers all three admin screens and the customer screens.
     const paths = vi.mocked(revalidatePath).mock.calls.map(([p]) => p);
-    expect(paths.sort()).toEqual(["/admin/services", "/admin/specialists", "/admin/working-hours", "/book", "/bookings", "/services"]);
+    expect(paths.sort()).toEqual(["/admin/bookings", "/admin/services", "/admin/specialists", "/admin/working-hours", "/book", "/bookings", "/services"]);
   });
 
   it("stores it active when the checkbox is on", async () => {

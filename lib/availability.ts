@@ -155,6 +155,10 @@ export type AvailabilityOptions = {
   now?: Date;
   // Injectable shop zone; defaults to the one fixed zone.
   zone?: string;
+  // The id of a confirmed booking whose own overlap does not block the slots
+  // (DEMO-8): the administrator's edit modal keeps the booking's current time
+  // offered while every other booking still blocks.
+  excludeBookingId?: string;
 };
 
 /**
@@ -191,11 +195,12 @@ export function getAvailability(opts: AvailabilityOptions): Availability {
       .all(opts.specialistId) as { starts_at: string; ends_at: string }[]
   ).map((row) => toInterval(row.starts_at, row.ends_at));
 
-  const bookings: Interval[] = (
-    db
-      .prepare("SELECT starts_at, ends_at FROM Booking WHERE specialist_id = ? AND status = 'confirmed'")
-      .all(opts.specialistId) as { starts_at: string; ends_at: string }[]
-  ).map((row) => toInterval(row.starts_at, row.ends_at));
+  const bookingRows = db
+    .prepare("SELECT id, starts_at, ends_at FROM Booking WHERE specialist_id = ? AND status = 'confirmed'")
+    .all(opts.specialistId) as { id: string; starts_at: string; ends_at: string }[];
+  const bookings: Interval[] = bookingRows
+    .filter((row) => row.id !== opts.excludeBookingId)
+    .map((row) => toInterval(row.starts_at, row.ends_at));
 
   const nowParts = zoneParts(now, tz);
   const from: DateParts = { y: nowParts.year, m: nowParts.month, d: nowParts.day };

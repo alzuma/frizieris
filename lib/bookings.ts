@@ -114,8 +114,13 @@ export async function cancelBooking(_prev: BookingState, formData: FormData): Pr
 /**
  * The offerable days and slots for the wizard's time step. A thin server
  * action around the pure engine so the client screen can ask for them; the
- * result is plain, serialisable data.
+ * result is plain, serialisable data. The administrator's edit modal (DEMO-8)
+ * passes the booking's own id, so the booking's current time stays offered.
  */
-export async function loadAvailability(serviceId: string, specialistId: string): Promise<Availability> {
-  return getAvailability({ serviceId, specialistId });
+export async function loadAvailability(
+  serviceId: string,
+  specialistId: string,
+  excludeBookingId?: string,
+): Promise<Availability> {
+  return getAvailability({ serviceId, specialistId, excludeBookingId });
 }
