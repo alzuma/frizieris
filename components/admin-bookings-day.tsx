@@ -110,11 +110,8 @@ export function AdminBookingsDay({ date, label, bookings, services, specialists 
       </div>
 
       {bookings.length === 0 ? (
-        <div className="empty bk-empty">
+        <div className="empty">
           <span>No bookings on this day yet.</span>
-          <button type="button" className="btn-primary" onClick={() => setModal({ mode: "create" })}>
-            + New booking
-          </button>
         </div>
       ) : (
         <div className="bk-day">

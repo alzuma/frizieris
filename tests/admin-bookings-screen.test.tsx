@@ -253,11 +253,11 @@ describe("T13 the day view", () => {
     expect((maris[0] as HTMLElement).style.minHeight).toBe("87px"); // 90 minutes
   });
 
-  it("shows the empty state with the create entry point on a day without bookings", async () => {
+  it("shows the empty state on a day without bookings, with the single create entry point in the header", async () => {
     const { container } = await renderBookings({ date: futureWorkday() });
     expect(container.textContent).toContain("No bookings on this day yet.");
-    // The entry point in the header and the one in the empty state.
-    expect(screen.getAllByRole("button", { name: "+ New booking" }).length).toBe(2);
+    // One entry point only: the header's. The empty state carries no button.
+    expect(screen.getAllByRole("button", { name: "+ New booking" }).length).toBe(1);
   });
 });
 

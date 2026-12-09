@@ -1075,11 +1075,6 @@ body {
   z-index: 2;
 }
 
-/* The customer flow's empty state; the booking CTA is not full-width here. */
-.bk-empty .btn-primary {
-  width: auto;
-  margin: 10px auto 0;
-}
 
 .bk-card-time {
   display: flex;
