@@ -95,6 +95,31 @@ describe("application skeleton", () => {
     expect(html).toContain("Frizieris");
   });
 
+  it("serves the home page's stylesheet processed through Tailwind CSS v4", async () => {
+    // The root layout imports the app's stylesheets, so the home page's HTML
+    // names the chunk files that carry them. Fetching those and reading back
+    // the Tailwind v4 banner and the preflight baseline proves the engine is
+    // wired in through PostCSS, not merely installed (FR1).
+    const res = await fetch(`${BASE}/`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    const hrefs = [
+      ...html.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g),
+    ].map((m) => m[1]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    let css = "";
+    for (const href of hrefs) {
+      const cssRes = await fetch(`${BASE}${href}`);
+      expect(cssRes.status).toBe(200);
+      css += await cssRes.text();
+    }
+    // Tailwind v4's own output, absent from the app's raw stylesheets: the
+    // engine's variable layer and the preflight's universal "border: 0 solid"
+    // reset (the app's reset writes box-sizing only).
+    expect(css).toContain("@layer properties");
+    expect(css).toContain("border: 0 solid");
+  });
+
   it("has applied the pending migrations before serving the first response", () => {
     // The dev server runs from ROOT with no FRIZIERIS_DB_PATH, so it opens
     // the default data/frizieris.db. A second read-only connection can look

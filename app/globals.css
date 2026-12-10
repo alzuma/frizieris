@@ -1,3 +1,9 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
 /* Base style of the booking system: a calm, warm salon palette with a
    serif display face for headings (established by the DEMO-2 mock). */
 :root {
@@ -18,12 +24,97 @@
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
+
+  /* Component theme (DEMO-12, FR3): the shadcn semantic tokens reference the
+     palette above, so no colour outside the palette enters the theme and the
+     radius and shadow are unchanged. The app's --accent (brown) is the primary;
+     shadcn's accent token is the same custom property, so it carries the brown. */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent);
+  --primary-foreground: var(--paper);
+  --secondary: var(--accent-soft);
+  --secondary-foreground: var(--ink);
+  --muted: var(--accent-soft);
+  --muted-foreground: var(--ink-soft);
+  --accent-foreground: var(--paper);
+  --destructive: var(--err);
+  --destructive-soft: var(--err-soft);
+  --success: var(--ok);
+  --success-foreground: var(--paper);
+  --success-soft: var(--ok-soft);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--line);
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+/* Preflight compensation (DEMO-12, NFR1). Tailwind's preflight, loaded via
+   the @import above, resets several browser defaults this raw-CSS design
+   system was written against. Each rule below restores the exact default the
+   existing screens relied on, and is unlayered on purpose so it beats the
+   preflight's `base` layer. Nothing here is scoped to a component: the design
+   system's own rules are more specific and win wherever they set a value.
+
+   1. Form controls: preflight gives them `line-height: inherit`; the app
+      relies on the browser default. */
+button,
+input,
+select,
+textarea {
+  line-height: normal;
+}
+
+/* 2. Headings: preflight sets `font-size/font-weight: inherit`. Every h1 in
+      the app sets `font-weight: 400` explicitly, but four h2s (`.card h2`,
+      `.tile h2`, `.service-name`, `.booking-service`) omit it and rendered in
+      the browser-default bold. Restore that bold; the h2s that do set a
+      weight are more specific and keep it. */
+h2 {
+  font-weight: bold;
+}
+
+/* 3. Links: preflight resets every link to `color/text-decoration: inherit`.
+      In the base build, the app links that set neither showed the browser
+      default. Only two kinds do: the bare "switch" links (login, register),
+      and the button-styled <Link>s (`.btn-primary`), which set a colour but
+      not `text-decoration`, so they kept the browser underline. Every other
+      app link (`.btn-ghost`, `.bk-back`, `.tile`) sets both and is untouched.
+      Restore the default on just these - scoped, so it cannot reach the
+      shadcn components added later, which rely on preflight's reset. */
+.auth-switch a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+a.btn-primary {
+  text-decoration: underline;
+}
+
+/* 4. The calendar month arrows (`.cal-nav`) and the modal close button
+      (`.svc-modal-x`) are the only form controls in the app that set no
+      `font-family`. Preflight's `font: inherit` therefore moves them from the
+      browser's button font (which the base build used) to the body font.
+      Regular digits look the same in either, but the special glyphs (←, →, ×)
+      fall back to a different face and shift a pixel. `revert` restores the
+      exact browser button font these two used; the other font properties are
+      reverted too, since preflight's `font: inherit` sets all of them and any
+      difference would leave a sub-pixel hinting drift on the glyph. */
+.cal-nav,
+.svc-modal-x {
+  font-family: revert;
+  font-weight: revert;
+  font-style: revert;
+  font-feature-settings: revert;
+  font-variation-settings: revert;
 }
 
 html,
@@ -1075,7 +1166,6 @@ body {
   z-index: 2;
 }
 
-
 .bk-card-time {
   display: flex;
   justify-content: space-between;
@@ -1321,4 +1411,50 @@ body {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 2px 8px;
+}
+
+@theme inline {
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
